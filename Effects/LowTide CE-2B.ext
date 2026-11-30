@@ -1,0 +1,36 @@
+@description LowTide CE-2B - Analog BBD Bass Chorus (VST3)
+@author HGTech Audio (HEXCODE89)
+@version 1.0.0
+@metapackage
+@links
+  GitHub Repository https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification
+  Releases https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases
+@changelog
+  Initial v1.0.0 release:
+  - Phase-coherent 24 dB/oct Linkwitz-Riley (LR4) sub-bass crossover (60-280 Hz, default 120 Hz)
+  - MN3007 1024-stage analog BBD emulation with 4-point Hermite interpolation & NE570 warmth
+  - Native 64-bit double precision (kSample64), zero latency, bidirectional kIsBypass sync
+  - Photorealistic scalable HiDPI vector stompbox UI (440x760 to 880x1520)
+  - 6 factory bass chorus presets + REAPER .RPL library
+@provides
+  [win64] FX/LowTide CE-2B.vst3/Contents/x86_64-win/LowTide CE-2B.vst3 https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/LowTide-CE-2B-win64.vst3
+  [win64] FX/LowTide CE-2B.vst3/Contents/Resources/moduleinfo.json https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/moduleinfo-win64.json
+  [darwin-arm64] FX/LowTide CE-2B.vst3/Contents/MacOS/LowTide CE-2B https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/LowTide-CE-2B-macos
+  [darwin-arm64] FX/LowTide CE-2B.vst3/Contents/Info.plist https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/Info-macos.plist
+  [darwin64] FX/LowTide CE-2B.vst3/Contents/MacOS/LowTide CE-2B https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/LowTide-CE-2B-macos
+  [darwin64] FX/LowTide CE-2B.vst3/Contents/Info.plist https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/Info-macos.plist
+  [linux64] FX/LowTide CE-2B.vst3/Contents/x86_64-linux/LowTide CE-2B.so https://github.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/releases/download/v$version/LowTide-CE-2B-linux64.so
+  [data] ../presets/LowTide_CE-2B_Factory.RPL > LowTide CE-2B/LowTide_CE-2B_Factory.RPL
+@about
+  # LowTide CE-2B — Analog BBD Bass Chorus (VST3)
+
+  **LowTide CE-2B** is a zero-latency, 64-bit (`kSample64`) VST3 bass chorus plugin engineered for Cockos REAPER 7.x, modeled after the classic Boss Bass Chorus (`CE-2B` / `CEB-3` lineage, MN3007 1024-stage BBD).
+
+  ## Key Features
+  - **Sub-Bass Phase Discipline:** 4th-order Linkwitz-Riley (24 dB/oct) crossover keeps frequencies below `120 Hz` (adjustable `60-280 Hz`) untouched, unmodulated, and 100% mono-coherent.
+  - **MN3007 Analog BBD Character:** 4-point Hermite fractional delay (`6.8 ms +/- 0.35..4.80 ms`), NE570 compander & JFET warmth, capacitor-rounded triangle LFO (`0.15-6.00 Hz`), and clock-coupled 4th-order Butterworth reconstruction LPF.
+  - **Hardware Stereo Widening:** `Output A = Dry + Wet`, `Output B = Dry - Wet` with mono-sum check toggle.
+  - **REAPER Integration:** Native 64-bit processing, zero latency, bidirectional `kIsBypass` sync, and TCP/MCP inline parameter exposure.
+
+  ## After Installing via ReaPack
+  Restart REAPER (or run **Options -> Preferences -> Plug-ins -> VST -> Re-scan**) and insert **VST3: LowTide CE-2B (HGTech Audio)** on a bass track.

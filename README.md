@@ -54,6 +54,20 @@ This repository contains **both**:
 
 ---
 
+## Installing via ReaPack (REAPER 7.x)
+
+1. In REAPER, open **Extensions → ReaPack → Import repositories...**
+2. Paste this repository's index URL and click **OK**:
+   ```text
+   https://raw.githubusercontent.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/main/index.xml
+   ```
+3. Open **Extensions → ReaPack → Browse packages...**, search for **LowTide CE-2B**, right-click → **Install**, and click **Apply**.
+4. Restart REAPER (or click **Re-scan** in **Preferences → Plug-ins → VST**) and insert **VST3: LowTide CE-2B (HGTech Audio)**.
+
+> **Releasing a new version for ReaPack:** Tag and push `git tag v1.0.0 && git push origin v1.0.0`. The GitHub Actions workflow automatically builds Windows x64, macOS Universal, and Linux x64 binaries and publishes them to the matching GitHub Release referenced by [`Effects/LowTide CE-2B.ext`](Effects/LowTide%20CE-2B.ext) and [`index.xml`](index.xml).
+
+---
+
 ## Building the VST3 Plugin
 
 ### Prerequisites

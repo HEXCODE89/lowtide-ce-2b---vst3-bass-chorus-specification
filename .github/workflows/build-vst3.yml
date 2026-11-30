@@ -1,11 +1,15 @@
-name: Build & Validate LowTide CE-2B VST3
+name: Build & Publish LowTide CE-2B VST3 (ReaPack)
 
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build-vst3:
@@ -65,12 +69,48 @@ jobs:
       - name: Run C++20 DSP QA Test Suite (QA-01..QA-04)
         run: ctest --preset ${{ matrix.preset }} --output-on-failure
 
-      - name: Upload VST3 Artifact
+      - name: Stage ReaPack Release Binaries
+        shell: bash
+        run: |
+          mkdir -p reapack-assets
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            cp "${{ matrix.artifact_path }}/Contents/x86_64-win/LowTide CE-2B.vst3" reapack-assets/LowTide-CE-2B-win64.vst3
+            cp "${{ matrix.artifact_path }}/Contents/Resources/moduleinfo.json" reapack-assets/moduleinfo-win64.json
+          elif [ "${{ runner.os }}" = "macOS" ]; then
+            cp "${{ matrix.artifact_path }}/Contents/MacOS/LowTide CE-2B" reapack-assets/LowTide-CE-2B-macos
+            cp "${{ matrix.artifact_path }}/Contents/Info.plist" reapack-assets/Info-macos.plist
+          else
+            cp "${{ matrix.artifact_path }}/Contents/x86_64-linux/LowTide CE-2B.so" reapack-assets/LowTide-CE-2B-linux64.so
+          fi
+
+      - name: Upload VST3 & ReaPack Assets
         uses: actions/upload-artifact@v4
         with:
           name: LowTide-CE-2B-VST3-${{ matrix.os_label }}
           path: |
             ${{ matrix.artifact_path }}
+            reapack-assets/*
             presets/LowTide_CE-2B_Factory.RPL
             docs/REAPER_INSTALLATION_AND_QA.md
           if-no-files-found: error
+
+  publish-reapack-release:
+    name: Publish GitHub Release for ReaPack
+    needs: build-vst3
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Download All Build Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish Release Assets (Matching Effects/LowTide CE-2B.ext @provides)
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            artifacts/*/reapack-assets/*
