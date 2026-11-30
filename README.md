@@ -1,3 +1,5 @@
+Import Reapack to Reaper:https://raw.githubusercontent.com/HEXCODE89/lowtide-ce-2b---vst3-bass-chorus-specification/main/index.xml
+
 # LowTide CE-2B — VST3 Bass Chorus Plugin & Specification
 
 **LowTide CE-2B** is a zero-latency, 64-bit (`kSample64`) C++20 / JUCE 8 **VST3 Bass Chorus** plugin engineered for **Cockos REAPER 7.x**, modeled after the vintage Boss Bass Chorus (`CE-2B` / `CEB-3` lineage, MN3007 1024-stage Analog BBD).
