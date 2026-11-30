@@ -1,0 +1,6 @@
+{
+  "name": "LowTide CE-2B — VST3 Bass Chorus Specification",
+  "description": "Senior audio engineering specification and interactive photorealistic stompbox prototype for a Boss-inspired VST3 bass chorus plugin for REAPER.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

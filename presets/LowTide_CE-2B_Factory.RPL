@@ -1,0 +1,12 @@
+<REAPER_PRESET_LIBRARY "VST3: LowTide CE-2B (HGTech Audio)"
+  ; LowTide CE-2B Factory Preset Reference for Cockos REAPER 7.x
+  ; All 6 factory presets are also built natively into the VST3 plugin (getNumPrograms / setCurrentProgram).
+  ; Parameter order: [0] bypass, [1] effect_level, [2] rate, [3] depth, [4] crossover_hz, [5] stereo_mode
+  ;
+  ; 1. Classic CE-2B        | E.Level: 62% (-4.2 dB) | Rate: 0.92 Hz | Depth: 58% | Xover: 120 Hz | Stereo A/B
+  ; 2. Post-Punk Shimmer    | E.Level: 76% (-2.4 dB) | Rate: 1.48 Hz | Depth: 72% | Xover: 135 Hz | Stereo A/B
+  ; 3. Sub-Locked Studio    | E.Level: 48% (-6.4 dB) | Rate: 0.57 Hz | Depth: 45% | Xover: 150 Hz | Stereo A/B
+  ; 4. Fretless Liquid      | E.Level: 72% (-2.9 dB) | Rate: 0.42 Hz | Depth: 82% | Xover: 100 Hz | Stereo A/B
+  ; 5. 5-String Low B Safe  | E.Level: 65% (-3.7 dB) | Rate: 0.79 Hz | Depth: 60% | Xover: 165 Hz | Stereo A/B
+  ; 6. 80s Slap Wide        | E.Level: 58% (-4.7 dB) | Rate: 1.10 Hz | Depth: 52% | Xover: 180 Hz | Stereo A/B
+>

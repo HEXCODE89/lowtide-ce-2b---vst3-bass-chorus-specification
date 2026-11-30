@@ -1,0 +1,25 @@
+# Node / Web Prototype
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env
+.env.*
+!.env.example
+
+# C++ / CMake / JUCE VST3 Build
+build/
+cmake-build-*/
+out/
+_deps/
+*.user
+*.suo
+*.sln
+*.vcxproj*
+*.xcodeproj/
+*.xcworkspace/
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
