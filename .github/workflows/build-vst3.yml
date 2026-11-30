@@ -19,18 +19,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: windows-2022
+          - os: windows-latest
             os_label: Windows-x64
-            preset: windows-msvc-release
-            artifact_path: build/windows-msvc/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
-          - os: macos-14
+            artifact_path: build/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
+          - os: macos-latest
             os_label: macOS-Universal
-            preset: macos-universal-release
-            artifact_path: build/macos-universal/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
-          - os: ubuntu-24.04
+            artifact_path: build/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
+          - os: ubuntu-latest
             os_label: Linux-x64
-            preset: linux-ninja-release
-            artifact_path: build/linux-ninja/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
+            artifact_path: build/LowTideCE2B_artefacts/Release/VST3/LowTide CE-2B.vst3
 
     steps:
       - name: Checkout Repository
@@ -60,14 +57,23 @@ jobs:
         if: runner.os == 'macOS'
         run: brew install ninja
 
-      - name: Configure CMake (${{ matrix.preset }})
-        run: cmake --preset ${{ matrix.preset }}
+      - name: Configure CMake (Windows)
+        if: runner.os == 'Windows'
+        run: cmake -S . -B build -A x64 -DLOWTIDE_BUILD_TESTS=ON
+
+      - name: Configure CMake (macOS)
+        if: runner.os == 'macOS'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0 -DLOWTIDE_BUILD_TESTS=ON
+
+      - name: Configure CMake (Linux)
+        if: runner.os == 'Linux'
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DLOWTIDE_BUILD_TESTS=ON
 
       - name: Build VST3, Standalone, and DSP QA Tests
-        run: cmake --build --preset ${{ matrix.preset }} --parallel
+        run: cmake --build build --config Release --parallel
 
       - name: Run C++20 DSP QA Test Suite (QA-01..QA-04)
-        run: ctest --preset ${{ matrix.preset }} --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure
 
       - name: Stage ReaPack Release Binaries
         shell: bash
@@ -98,7 +104,7 @@ jobs:
     name: Publish GitHub Release for ReaPack
     needs: build-vst3
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
